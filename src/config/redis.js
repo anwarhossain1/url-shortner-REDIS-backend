@@ -15,4 +15,8 @@ const redisClients = [
   }),
 ];
 
+redisClients.forEach((client) => {
+  client.connect();
+  client.on("error", (err) => console.error("❌ Redis error", err));
+});
 module.exports = redisClients;
